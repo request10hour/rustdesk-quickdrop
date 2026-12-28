@@ -39,6 +39,7 @@
    <Setter Property="VerticalAlignment" Value="Center"/><Setter Property="HorizontalAlignment" Value="Center"/>
   </Style>
   <Style TargetType="TextBox">
+   <Setter Property="Cursor" Value="IBeam"/>
    <Setter Property="BorderThickness" Value="0"/><Setter Property="Background" Value="Transparent"/>
    <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="VerticalAlignment" Value="Stretch"/>
    <Setter Property="SelectionBrush" Value="#438EFF"/><Setter Property="CaretBrush" Value="#0071FF"/>
@@ -47,6 +48,7 @@
    </ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style x:Key="Field" TargetType="Border">
+    <Setter Property="Cursor" Value="Arrow"/>
     <Setter Property="Background" Value="#F3F4F7"/><Setter Property="CornerRadius" Value="8"/><Setter Property="Height" Value="32"/>
     <Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="#E8E9ED"/>
     <Style.Triggers>
@@ -58,7 +60,7 @@
     <Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="2,0,0,0"/>
   </Style>
  </Window.Resources>
- <Border x:Name="Surface" Margin="12" Background="White" CornerRadius="12" BorderBrush="#CBD2DC" BorderThickness="1" Padding="9,6,9,9">
+ <Border x:Name="Surface" Cursor="SizeAll" Margin="12" Background="White" CornerRadius="12" BorderBrush="#CBD2DC" BorderThickness="1" Padding="9,6,9,9">
   <Border.Effect><DropShadowEffect Color="#0E1E35" Opacity="0.19" BlurRadius="13" ShadowDepth="3" Direction="270"/></Border.Effect>
   <StackPanel>
    <Grid Height="24" Margin="0,0,-3,6" Background="Transparent" x:Name="Header">

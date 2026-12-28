@@ -93,12 +93,13 @@ internal static class PathTests
         foreach(string id in Lang.Ids){
             Lang.Pick(id,false);
             Check(Lang.Choice == id, "choice");
-            Check(RustDeskLabels.Matches(Lang.T("보내기"),"Send"),"translated send");
-            Check(RustDeskLabels.Matches(Lang.T("받기"),"Receive") || id=="zh-CN", "translated receive");
-            Check(Lang.F("{0}개 요청 후 중지 · {1} · {2}",3,"demo.jpg","error").Contains("demo.jpg"),"filename");
-            Check(!RustDeskLabels.Completed("/tmp/Finished.mp4"),"not a status");
+            Check(Lang.T("보내기").Length>0 && Lang.T("받기").Length>0,"actions");
+            Check(id=="ko" || Lang.T("전송 취소")!="전송 취소","cancel");
+            Check(Lang.F("이미 있습니다 · {0}","demo.jpg").Contains("demo.jpg"),"filename");
+            Check(Lang.F("{0}개 받기 완료",2).Contains("2"),"count");
         }
-        Check(RustDeskLabels.Matches("接受","Receive"),"RustDesk Simplified Chinese");
         Console.WriteLine("Language tests passed: " + cases);
+        Lang.Pick("en",false);
+        TransferTests.Run();
     }
 }

@@ -8,11 +8,12 @@ if ($LASTEXITCODE -ne 0) { throw 'Icon compilation failed' }
 & .\IconMaker.exe
 if ($LASTEXITCODE -ne 0) { throw 'Icon generation failed' }
 $refs = @('WindowsBase', 'PresentationCore', 'PresentationFramework') | ForEach-Object { "/r:$framework\WPF\$_.dll" }
-& $compiler /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /win32icon:QuickDrop.ico /win32manifest:app.manifest /out:QuickDrop.exe /r:Accessibility.dll /r:System.Xaml.dll @refs /resource:Panel.xaml /resource:QuickDrop.ico /resource:strings.tsv App.cs Sessions.cs Native.cs Board.cs Paths.cs Destination.cs Transfer.cs Lang.cs RustDeskLabels.cs
+$core = @('/r:Accessibility.dll','/r:System.Web.Extensions.dll','/resource:strings.tsv','Sessions.cs','Native.cs','Paths.cs','Transfer.cs','Engine.cs','Bridge.cs','Lang.cs')
+& $compiler /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /win32icon:QuickDrop.ico /win32manifest:app.manifest /out:QuickDrop.exe /r:System.Xaml.dll @refs /resource:Panel.xaml /resource:QuickDrop.ico App.cs Destination.cs @core
 if ($LASTEXITCODE -ne 0) { throw 'Compilation failed' }
 Get-Item -LiteralPath .\QuickDrop.exe | Select-Object Name,Length,LastWriteTime
 if ($Test) {
-    & $compiler /nologo /codepage:65001 /warnaserror /out:PathTests.exe /resource:strings.tsv Paths.cs Lang.cs RustDeskLabels.cs PathTests.cs
+    & $compiler /nologo /codepage:65001 /platform:x64 /warnaserror /out:PathTests.exe @core PathTests.cs TransferTests.cs
     if ($LASTEXITCODE -ne 0) { throw 'Test compilation failed' }
     & .\PathTests.exe
     if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }

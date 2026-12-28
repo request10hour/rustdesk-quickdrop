@@ -10,28 +10,26 @@
   <a href="docs/ko.md">한국어</a> · <b>English</b> · <a href="docs/ja.md">日本語</a> · <a href="docs/zh-CN.md">简体中文</a> · <a href="docs/zh-TW.md">繁體中文</a> · <a href="docs/es.md">Español</a> · <a href="docs/fr.md">Français</a> · <a href="docs/de.md">Deutsch</a> · <a href="docs/pt-BR.md">Português</a>
 </p>
 
-**QuickDrop** is a small Windows companion for [RustDesk](https://github.com/rustdesk/rustdesk). If you already have a path like `/home/demo/exports/cover.png`, paste the whole thing. QuickDrop opens the folder in RustDesk, checks the full filename and requests the transfer. Even a long filename can stay exactly as you copied it.
+**QuickDrop 2.0.0** is a compact, unofficial Windows companion for [RustDesk](https://github.com/rustdesk/rustdesk). Paste the entire path, including the filename, and transfer files directly from QuickDrop. You can leave RustDesk’s File Transfer window closed. QuickDrop uses no mouse or keyboard macros.
 
-**Windows x64** · .NET Framework 4.8 · Portable EXE · 9 interface languages · Unofficial project
+> **Compatibility** · Windows x64, .NET Framework 4.8 and the installed **RustDesk 1.5.5+73 Windows x64** client are required. QuickDrop accepts only the [tested core DLL](#compatibility-and-privacy). A different build with the same version label may fail this check.
 
 ## Your first transfer
 
-1. Connect to the remote computer with RustDesk. Make sure the session allows file transfers.
-2. Run **QuickDrop.exe** on the Windows computer you control. Check the session name at the top. Click it to switch devices.
-3. Paste one or more full paths and choose a direction.
+1. Connect to the remote computer in RustDesk. Check that the session label shows a numeric ID, optionally followed by `@hostname`. Aliases are unsupported. “Studio PC” in the screenshots is a placeholder.
+2. Run **QuickDrop.exe** on your Windows PC. Choose the device from the session menu at the top. The remote device needs no extra software.
+3. Use **Receive** or **Send** below. QuickDrop opens a separate, authorized file-only connection. If prompted, complete RustDesk authentication or wait for approval on the remote device.
 
-| Direction | What to paste or drop | Where it goes |
+| Direction | Source | Destination |
 | --- | --- | --- |
-| **↓ Receive** | A remote path such as `/home/demo/exports/cover.png` | Choose a folder on the first download. QuickDrop remembers it. |
-| **↑ Send** | A local path such as `C:\Work\cover.png`, or files and folders from Explorer | The folder open in RustDesk’s remote pane. Right-click **Send** to specify another existing folder. |
+| **↓ Receive** | Paste a remote path such as `/home/demo/exports/cover.png` and click **Receive**. | Choose a local folder on the first download. QuickDrop remembers it across launches. The folder button shows the last folder name. Hover to see the full path or click to change it. |
+| **↑ Send** | Paste a local path such as `C:\Work\cover.png`, or drag files and folders from Explorer into QuickDrop. | Click **Send** to reveal the remote folder field. Enter the full path of an existing folder, such as `/home/demo/inbox`, then click **Send** again. QuickDrop remembers it for that device until you exit. Right-click **Send** to change it. |
 
-Hover over the folder button to see the full download location. Click it to change folders. Drag the white margin to move the window, or use the pin to keep it on top.
-
-> **Keep RustDesk visible while QuickDrop selects an item.** The File Transfer window may come to the front. Leave its tabs, search fields and selection alone until the request is submitted. Use RustDesk to monitor progress, resolve conflicts or cancel a running transfer.
+Watch progress in QuickDrop. Drag the white margin to move the window or use the pin to keep it on top.
 
 ## Files and folders in one batch
 
-Paste one source path per line. For example, to receive two files and a directory together, paste these lines and click **Receive**.
+Paste **one full source path per line**. For example, paste these lines and click **Receive** for two files and a folder.
 
 ```text
 /home/demo/exports/cover.png
@@ -39,44 +37,48 @@ Paste one source path per line. For example, to receive two files and a director
 /home/demo/exports/review notes/
 ```
 
-QuickDrop queues each distinct path in order. A folder uses RustDesk’s directory transfer. If a download name already exists, choose another destination. Items from different folders with the same name should be transferred separately.
+- Folder transfers include nested files, hidden items and empty folders. Check the contents before sending.
+- QuickDrop skips duplicate paths. It won’t overwrite files or merge folders. If names conflict, choose a different destination or transfer the items separately.
+- Use absolute drive paths or remote Unix paths. Links, names that Windows cannot save, UNC shares and transfers of an entire root directory are unsupported.
 
 | Shortcut | Action |
 | --- | --- |
-| <kbd>Ctrl</kbd> + <kbd>V</kbd> | Paste paths or copied Explorer items |
-| <kbd>Ctrl</kbd> + <kbd>Enter</kbd> | Receive from the path field |
-| <kbd>Esc</kbd> | Stop submitting more items while QuickDrop has focus. Existing jobs stay in RustDesk. |
+| <kbd>Ctrl</kbd> + <kbd>V</kbd> | Paste paths or items copied in Explorer. |
+| <kbd>Ctrl</kbd> + <kbd>Enter</kbd> | Receive while the path field has focus. |
+| <kbd>Esc</kbd> | Cancel the current transfer and stop the queue while QuickDrop has focus. |
+
+Cancellation leaves completed items in place. Partial files or folders may remain on the remote device. Check the destination before retrying.
 
 ## Languages
 
-QuickDrop follows the Windows display language and falls back to English. Open the session menu and select **Language** to override it. You can use a different language in RustDesk.
+QuickDrop follows the Windows display language and falls back to English. Choose **Language** in the session menu to change it.
 
-![The same QuickDrop window in Korean, English, Japanese, Simplified Chinese, Traditional Chinese, Spanish, French, German and Brazilian Portuguese](assets/languages.png)
+![QuickDrop in Korean, English, Japanese, Simplified Chinese, Traditional Chinese, Spanish, French, German and Brazilian Portuguese](assets/languages.png)
 
 ## Compatibility and privacy
 
-- **How it works.** QuickDrop reads the Windows accessibility labels of the [RustDesk file manager](https://github.com/rustdesk/rustdesk/blob/1.5.5/flutter/lib/desktop/pages/file_manager_page.dart), navigates to the folder, checks the exact match and verifies the selection highlight. RustDesk handles authentication, permissions and file transport. No extra software is installed on the remote computer.
-- **Tested setup.** A Windows x64 client running RustDesk 1.5.5 in Korean received a file from a Linux computer. Multi-item selection and folder matching were checked in both directions. Uploads and recursive folder transfers still need end-to-end testing. RustDesk layout, theme or language changes can affect recognition.
-- **Session choice.** Give connected devices distinct display names. If a session uses an alias or needs authentication, open its File Transfer tab in RustDesk first. Check the destination before sending.
-- **Paths.** Use absolute Windows drive paths or remote Unix paths. Root transfers, UNC shares and relative paths are unsupported. Hidden files follow RustDesk settings.
-- **Local settings.** QuickDrop stores the download folder and language under `%LOCALAPPDATA%\QuickDrop`. It does not read RustDesk passwords or keep a transfer history. RustDesk manages its own history and logs.
+QuickDrop reads running RustDesk window and tab labels to identify the selected peer. It does not control RustDesk’s interface. Its own transfer connection requires file-transfer permission and can prompt for a password, a verification code or remote approval, even during an active desktop session.
+
+RustDesk’s core can use a remembered login. QuickDrop does not read stored credentials or save passwords or verification codes. It stores the download folder and language under `%LOCALAPPDATA%\QuickDrop`. RustDesk manages its own settings and logs.
+
+QuickDrop loads `librustdesk.dll` from your RustDesk installation. RustDesk is distributed separately. The [internal Flutter bridge](https://github.com/rustdesk/rustdesk/blob/1.5.5/src/flutter_ffi.rs) can change between builds. QuickDrop checks the DLL’s SHA-256 before loading it and stops if the digest differs.
+
+| RustDesk component | Required SHA-256 |
+| --- | --- |
+| `librustdesk.dll` · 1.5.5+73 x64 | `0CD52912D9A428044627A2F74CFB8FE7E7D0BA05D48F1296428442F2F4DCF05E` |
 
 ## Build from source
 
-On Windows x64 with .NET Framework 4.8, open PowerShell in the repository root and run
+Open PowerShell in the repository root on Windows x64 with .NET Framework 4.8 and run
 
 ```powershell
 .\build.ps1 -Test
 ```
 
-This builds the icon, embeds the UI and translations, creates `QuickDrop.exe`, and runs the path and language tests. The tests do not connect to a remote computer.
-
-The portable binary is unsigned. To compare its digest with the one on the [release page](https://github.com/request10hour/rustdesk-quickdrop/releases/latest), run
+This creates `QuickDrop.exe` and runs the project tests. The portable executable is unsigned. To compare its own SHA-256 with the value on the [release page](https://github.com/request10hour/rustdesk-quickdrop/releases/latest), run
 
 ```powershell
 Get-FileHash .\QuickDrop.exe -Algorithm SHA256
 ```
 
-Found a problem? [Open an issue](https://github.com/request10hour/rustdesk-quickdrop/issues/new) with the RustDesk version, interface language, display scaling and steps to reproduce. Remove real device IDs, filenames and private paths from screenshots.
-
-QuickDrop is an independent community project. It is not affiliated with the RustDesk team.
+When [reporting a problem](https://github.com/request10hour/rustdesk-quickdrop/issues/new), include both software versions, the transfer direction and steps to reproduce. Remove device IDs, private paths and credentials from examples and screenshots.

@@ -1,105 +1,142 @@
 using System;
-using System.Text;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Linq;
 using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
 using Accessibility;
 
 namespace QuickDrop {
-internal static class Win {
-    public delegate bool Visit(IntPtr h, IntPtr l);
-    [DllImport("user32")] public static extern bool EnumWindows(Visit f, IntPtr l);
-    [DllImport("user32")] public static extern bool EnumChildWindows(IntPtr h, Visit f, IntPtr l);
-    [DllImport("user32", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder b, int n);
-    [DllImport("user32", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr h, StringBuilder b, int n);
-    [DllImport("user32")] public static extern uint GetWindowThreadProcessId(IntPtr h, out int pid);
-    [DllImport("user32")] public static extern bool IsWindowVisible(IntPtr h);
-    [DllImport("user32")] public static extern bool IsIconic(IntPtr h);
-    [DllImport("user32")] public static extern bool ShowWindowAsync(IntPtr h, int cmd);
-    [DllImport("user32")] public static extern bool SetForegroundWindow(IntPtr h);
-    [DllImport("user32")] public static extern IntPtr GetForegroundWindow();
-    [DllImport("user32")] public static extern uint GetDpiForWindow(IntPtr h);
-    [DllImport("user32")] public static extern short GetAsyncKeyState(int vk);
-    [DllImport("user32")] public static extern bool ScreenToClient(IntPtr h, ref XY p);
-    [DllImport("user32",CharSet=CharSet.Unicode)] public static extern bool PostMessage(IntPtr h, int m, IntPtr w, IntPtr l);
-    [DllImport("oleacc")] public static extern int AccessibleObjectFromWindow(IntPtr h, uint id, ref Guid iid, [MarshalAs(UnmanagedType.Interface)]out IAccessible acc);
-    [DllImport("oleacc")] public static extern int AccessibleChildren(IAccessible acc, int start, int count, [Out, MarshalAs(UnmanagedType.LPArray,SizeParamIndex=2)] object[] kids, out int actual);
-    [StructLayout(LayoutKind.Sequential)] public struct XY {public int x,y;}
-    public static string Title(IntPtr h){var b=new StringBuilder(1024); GetWindowText(h,b,b.Capacity);return b.ToString();}
-    public static int Pid(IntPtr h){int pid;GetWindowThreadProcessId(h,out pid);return pid;}
-    public static IntPtr View(IntPtr h){
-        IntPtr v=IntPtr.Zero;
-        EnumChildWindows(h,delegate(IntPtr c,IntPtr l){
-            var b=new StringBuilder(256);GetClassName(c,b,b.Capacity);
-            if(b.ToString().IndexOf("flutter",StringComparison.OrdinalIgnoreCase)>=0 && IsWindowVisible(c)) {v=c;return false;}return true;
-        },IntPtr.Zero);
-        return v;
-    }
-}
+// Read only the session window titles, process image paths and tab labels.
+// A foreground change, a tab click or an open file manager is never required.
+internal sealed class SessionWindows {
+    const string FileSuffix = " - File Transfer - RustDesk";
+    const string RemoteSuffix = " - Remote Desktop - RustDesk";
+    const uint QueryLimitedInformation = 0x1000;
+    const uint ClientObject = 0xfffffffc;
+    const int Graphic = 40, StaticText = 41;
+    IntPtr handle;
+    string titleLabel;
+    bool fileTransfer;
+    public int Pid { get; private set; }
+    public string Exe { get; private set; }
 
-internal class Node {
-    public IAccessible Acc;
-    public int X,Y,W,H,Role,State;
-    public string Name="",Value="";
-    public Node Parent;
-    public int Cx {get{return X+W/2;}}
-    public int Cy {get{return Y+H/2;}}
-    public bool Enabled {get{return (State&1)==0;}}
-    public bool Focused {get{return (State&4)!=0;}}
-    public bool Is(string en){return RustDeskLabels.Matches(Name,en);}
-    public static List<Node> Read(IntPtr v, bool tabsOnly){
-        var items=new List<Node>();
-        if(v==IntPtr.Zero)return items;
-        IAccessible a; var iid=typeof(IAccessible).GUID;
-        if(Win.AccessibleObjectFromWindow(v,0xfffffffc,ref iid,out a)==0 && a!=null)
-            Walk(items,a,null,0,tabsOnly);
-        return items;
+    delegate bool Visit(IntPtr window, IntPtr data);
+    [DllImport("user32")] static extern bool EnumWindows(Visit callback, IntPtr data);
+    [DllImport("user32")] static extern bool EnumChildWindows(IntPtr window, Visit callback, IntPtr data);
+    [DllImport("user32")] static extern uint GetWindowThreadProcessId(IntPtr window, out int pid);
+    [DllImport("user32")] static extern bool IsWindowVisible(IntPtr window);
+    [DllImport("user32", CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr window, StringBuilder title, int capacity);
+    [DllImport("user32", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr window, StringBuilder name, int capacity);
+    [DllImport("kernel32")] static extern IntPtr OpenProcess(uint access, bool inherit, int pid);
+    [DllImport("kernel32", CharSet=CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr process, uint flags, StringBuilder path, ref int capacity);
+    [DllImport("kernel32")] static extern bool CloseHandle(IntPtr handle);
+    [DllImport("oleacc")] static extern int AccessibleObjectFromWindow(IntPtr window, uint id, ref Guid iid,
+        [MarshalAs(UnmanagedType.Interface)] out IAccessible accessible);
+    [DllImport("oleacc")] static extern int AccessibleChildren(IAccessible accessible, int start, int count,
+        [Out, MarshalAs(UnmanagedType.LPArray, SizeParamIndex=2)] object[] children, out int actual);
+
+    static string ImagePath(int pid) {
+        IntPtr process = OpenProcess(QueryLimitedInformation, false, pid);
+        if (process == IntPtr.Zero) return null;
+        try {
+            int size = 32768;
+            var path = new StringBuilder(size);
+            if (!QueryFullProcessImageName(process, 0, path, ref size)) return null;
+            string exe = Path.GetFullPath(path.ToString());
+            return String.Equals(Path.GetFileName(exe), "rustdesk.exe", StringComparison.OrdinalIgnoreCase) ? exe : null;
+        } finally { CloseHandle(process); }
     }
-    static void Walk(List<Node> items, IAccessible a, Node parent, int level, bool tabsOnly) {
-        if(level>28 || items.Count>1600)return;
-        var n =new Node{Acc=a,Parent=parent};
-        n.Role=Convert.ToInt32(a.get_accRole(0));
-        n.Name=a.get_accName(0)??"";
-        if(tabsOnly && level>=5 && RustDeskLabels.IsPanel(n.Name)) return;
-        a.accLocation(out n.X,out n.Y,out n.W,out n.H,0);
-        if(n.Role==42){
-            n.State=Convert.ToInt32(a.get_accState(0));
-            if((n.State&0x20000000)==0)n.Value=a.get_accValue(0)??"";
-        }
-        items.Add(n);
-        int cnt=a.accChildCount;
-        if(cnt<=0 || cnt>1600) return;
-        object[] kids = new object[cnt];int actual;
-        if(Win.AccessibleChildren(a,0,cnt,kids,out actual)<0)return;
-        for(int i=0;i<actual;i++) if(kids[i] is IAccessible) Walk(items,(IAccessible)kids[i],n,level+1,tabsOnly);
-    }
-}
-internal class Desk {
-    public IntPtr H;
-    public int Pid;
-    public string Label, Exe;
-    public bool Transfer;
-    public const string FtSuffix=" - File Transfer - RustDesk", RdSuffix=" - Remote Desktop - RustDesk";
-    public static List<Desk> Open() {
-        var result=new List<Desk>();
-        Win.EnumWindows(delegate(IntPtr h,IntPtr l){
-            if(!Win.IsWindowVisible(h))return true;
-            string t=Win.Title(h);bool ft=t.EndsWith(FtSuffix,StringComparison.Ordinal);
-            if(!ft && !t.EndsWith(RdSuffix,StringComparison.Ordinal))return true;
+
+    public static List<SessionWindows> Open() {
+        var result = new List<SessionWindows>();
+        EnumWindows(delegate(IntPtr h, IntPtr unused) {
+            if (!IsWindowVisible(h)) return true;
+            var text = new StringBuilder(1024);
+            if (GetWindowText(h, text, text.Capacity) <= 0) return true;
+            string title = text.ToString();
+            bool transfer = title.EndsWith(FileSuffix, StringComparison.Ordinal);
+            if (!transfer && !title.EndsWith(RemoteSuffix, StringComparison.Ordinal)) return true;
             try {
-                int pid=Win.Pid(h);
-                using(var proc=Process.GetProcessById(pid)){
-                    if(!proc.ProcessName.Equals("rustdesk",StringComparison.OrdinalIgnoreCase))return true;
-                    string exe=Path.GetFullPath(proc.MainModule.FileName);
-                    string label=t.Substring(0,t.Length-(ft?FtSuffix:RdSuffix).Length);
-                    if(label.Length>0)result.Add(new Desk{H=h,Pid=pid,Label=label,Exe=exe,Transfer=ft});
-                }
-            }catch(Exception){}
+                int pid;
+                GetWindowThreadProcessId(h, out pid);
+                string exe = ImagePath(pid);
+                string label = title.Substring(0, title.Length - (transfer ? FileSuffix : RemoteSuffix).Length);
+                if (exe != null && !String.IsNullOrWhiteSpace(label))
+                    result.Add(new SessionWindows { handle=h, Pid=pid, Exe=exe, fileTransfer=transfer, titleLabel=label });
+            } catch (Exception) { /* Window may have closed during enumeration. */ }
             return true;
-        },IntPtr.Zero);
+        }, IntPtr.Zero);
         return result;
+    }
+
+    IntPtr FlutterView() {
+        IntPtr view = IntPtr.Zero;
+        EnumChildWindows(handle, delegate(IntPtr child, IntPtr unused) {
+            int pid;
+            GetWindowThreadProcessId(child, out pid);
+            if (pid != Pid || !IsWindowVisible(child)) return true;
+            var name = new StringBuilder(256);
+            GetClassName(child, name, name.Capacity);
+            if (name.ToString().IndexOf("flutter", StringComparison.OrdinalIgnoreCase) < 0) return true;
+            view = child;
+            return false;
+        }, IntPtr.Zero);
+        return view;
+    }
+
+    // Flutter exposes a remote tab as "label. connection details" and a
+    // transfer tab as "label. label". Only retain the text of the label.
+    string TabLabel(string name) {
+        if (String.IsNullOrEmpty(name)) return null;
+        if (!fileTransfer) {
+            int delimiter = name.IndexOf(". ", StringComparison.Ordinal);
+            return delimiter > 0 ? name.Substring(0, delimiter) : null;
+        }
+        int split = (name.Length - 2) / 2;
+        if (split <= 0 || name.Length % 2 != 0 || name.Substring(split, 2) != ". ") return null;
+        string label = name.Substring(0, split);
+        return label == name.Substring(split + 2) ? label : null;
+    }
+
+    void ReadTabs(IAccessible item, int top, int level, ref int remaining, List<string> labels) {
+        if (level > 18 || --remaining < 0) return;
+        int x, y, width, height;
+        item.accLocation(out x, out y, out width, out height, 0);
+        if (level == 0) top = y;
+        if (y > top + 75) return;
+        // Reading only names on the tab strip avoids file names, editable
+        // values and all controls in the remote computer's work area.
+        if (y + height / 2 >= top && y + height / 2 <= top + 75 &&
+            Convert.ToInt32(item.get_accRole(0)) == (fileTransfer ? StaticText : Graphic)) {
+            string label = TabLabel(item.get_accName(0));
+            if (!String.IsNullOrWhiteSpace(label)) labels.Add(label);
+        }
+        int count = item.accChildCount;
+        if (count <= 0 || count > 512) return;
+        object[] children = new object[count];
+        int actual;
+        if (AccessibleChildren(item, 0, count, children, out actual) < 0) return;
+        for (int i=0; i<actual && remaining>0; i++) {
+            var child = children[i] as IAccessible;
+            if (child != null) ReadTabs(child, top, level + 1, ref remaining, labels);
+        }
+    }
+
+    public List<string> Labels() {
+        var names = new List<string> { titleLabel };
+        try {
+            IntPtr view = FlutterView();
+            if (view == IntPtr.Zero) return names;
+            IAccessible root;
+            Guid iid = typeof(IAccessible).GUID;
+            if (AccessibleObjectFromWindow(view, ClientObject, ref iid, out root) != 0 || root == null)
+                return names;
+            var tabs = new List<string>();
+            int remaining = 512;
+            ReadTabs(root, 0, 0, ref remaining, tabs);
+            if (tabs.Contains(titleLabel)) names.AddRange(tabs);
+        } catch (Exception) { /* A hidden or changing tab strip still has its window title. */ }
+        return names;
     }
 }
 }

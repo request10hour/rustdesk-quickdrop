@@ -1,12 +1,22 @@
-# QuickDrop 2.0.0 クイックガイド
+# QuickDrop 2.1.0 クイックガイド
 
-[English](../README.md) · [QuickDrop.exe をダウンロード](https://github.com/request10hour/rustdesk-quickdrop/releases/latest/download/QuickDrop.exe)
+[English](../README.md) · [**ダウンロード**](https://request10hour.github.io/rustdesk-quickdrop/ja/#downloads) · [互換性とテスト結果](compatibility.md)
 
 QuickDrop は RustDesk 用の非公式ツールです。ファイル名を含むフルパスを貼り付けるだけで、QuickDrop から直接ファイルを転送できます。RustDesk のファイル転送画面を開く必要はありません。マウスやキーボードのマクロも使いません。
 
-> Windows x64、.NET Framework 4.8、インストール版の **RustDesk 1.5.5+73 Windows x64** が必要です。対応するビルドは [DLL の SHA-256](../README.md#compatibility-and-privacy) で確認できます。
+> 公式の RustDesk 1.5.5 デスクトップ版が必要です。接続前にインストール済みのコアを照合します。 [リリース情報](https://github.com/request10hour/rustdesk-quickdrop/releases/tag/v2.1.0)
+
+## 準備
+
+- **Windows** · EXE をそのまま起動するか、MSI で自分のアカウントにインストールします。RustDesk と同じ CPU 向けを選びます。.NET Framework は x64 では 4.8、ARM64 では 4.8.1 が必要です。
+- **Linux** · パッケージをインストールして quickdrop を実行します。圧縮版は展開後に ./QuickDrop/quickdrop を実行します。Python 3.9 以上と Tk 8.6 以上が必要です。quickdrop --doctor で互換性を確認できます。
+- **macOS** · Intel と Apple Silicon 共通の ZIP です。アプリケーションフォルダーに RustDesk を置き、python.org から CPU に合う Tk 付き Python をインストールしてください。Mac 実機では未検証です。署名と公証がないため macOS が起動をブロックする場合があります。
+
+未署名のため、実行前に SHA-256 を確認してください。 [SHA-256](https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/SHA256SUMS.txt)
 
 ## 接続先を選ぶ
+
+QuickDrop でセッションを選びます。Linux や macOS で接続先の名前が表示されない場合は、RustDesk の数字の ID を入力できます。
 
 RustDesk で相手の端末に接続し、QuickDrop のセッションメニューから端末を選びます。QuickDrop は RustDesk のウィンドウ名やタブ名を読み取り、数字の ID で接続先を識別します。`ID@ホスト名` にも対応していますが、別名は使えません。表示言語は同じメニューの **言語** で変更できます。白い余白をドラッグするとウィンドウが移動します。
 
@@ -18,7 +28,7 @@ RustDesk で相手の端末に接続し、QuickDrop のセッションメニュ�
 
 ## この PC から送る
 
-エクスプローラーからファイルやフォルダーをドラッグ＆ドロップするか、ローカルのフルパスを貼り付けます。初回は **送信** をクリックし、表示された欄にリモートの既存フォルダーのフルパス（例 `/home/demo/inbox`）を入力します。もう一度 **送信** をクリックしてください。送信先は QuickDrop を終了するまで端末ごとに記憶されます。変更するには **送信** を右クリックします。
+Windows ではエクスプローラーからドラッグできます。Linux と macOS ではパス欄を右クリックして、ファイルまたはフォルダーを選べます。 初回は **送信** をクリックし、表示された欄にリモートの既存フォルダーのフルパス（例 `/home/demo/inbox`）を入力します。もう一度 **送信** をクリックしてください。送信先は QuickDrop を終了するまで端末ごとに記憶されます。変更するには **送信** を右クリックします。
 
 ## 複数項目の転送とキャンセル
 
@@ -28,4 +38,4 @@ RustDesk で相手の端末に接続し、QuickDrop のセッションメニュ�
 
 ## 互換性
 
-RustDesk は同梱されていません。QuickDrop はインストール済みの `librustdesk.dll` を使います。RustDesk の [内部 Flutter インターフェース](https://github.com/rustdesk/rustdesk/blob/1.5.5/src/flutter_ffi.rs) はビルドによって変わるため、検証済みの DLL と SHA-256 が一致する場合のみ読み込みます。
+RustDesk とは独立した非公式プロジェクトです。 公式の RustDesk 1.5.5 デスクトップ版が必要です。接続前にインストール済みのコアを照合します。 [RustDesk 1.5.5](https://github.com/rustdesk/rustdesk/releases/tag/1.5.5) · [SHA-256](compatibility.md)

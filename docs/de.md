@@ -1,12 +1,22 @@
-# Schnellstart mit QuickDrop 2.0.0
+# Schnellstart mit QuickDrop 2.1.0
 
-[English](../README.md) · [QuickDrop.exe herunterladen](https://github.com/request10hour/rustdesk-quickdrop/releases/latest/download/QuickDrop.exe)
+[English](../README.md) · [**Downloads**](https://request10hour.github.io/rustdesk-quickdrop/de/#downloads) · [Kompatibilität und Tests](compatibility.md)
 
 QuickDrop ist eine inoffizielle Erweiterung für RustDesk. Fügen Sie den vollständigen Pfad samt Dateinamen ein und starten Sie die Übertragung direkt in QuickDrop. Das Dateiübertragungsfenster von RustDesk kann geschlossen bleiben. QuickDrop kommt ohne Maus- und Tastaturmakros aus.
 
-> Erforderlich sind Windows x64, .NET Framework 4.8 und die installierte Version von **RustDesk 1.5.5+73 für Windows x64**. Nur der Build mit der [geprüften SHA-256-Prüfsumme](../README.md#compatibility-and-privacy) wird unterstützt.
+> Sie benötigen eine passende offizielle Desktop-Version von RustDesk 1.5.5. QuickDrop prüft die installierte Bibliothek vor dem Verbindungsaufbau. [Versionshinweise](https://github.com/request10hour/rustdesk-quickdrop/releases/tag/v2.1.0)
+
+## Vor dem Start
+
+- **Windows** · Starten Sie die portable EXE oder installieren Sie die MSI für Ihr Benutzerkonto. Verwenden Sie die gleiche Architektur wie RustDesk. Erforderlich ist .NET Framework 4.8 für x64 oder 4.8.1 für ARM64.
+- **Linux** · Installieren Sie das Paket für Ihre Distribution und starten Sie quickdrop. Alternativ können Sie das Archiv entpacken und ./QuickDrop/quickdrop starten. Erforderlich sind Python ab 3.9 und Tk ab 8.6. Prüfen Sie die Kompatibilität mit quickdrop --doctor.
+- **macOS** · Eine ZIP für Intel und Apple Silicon. Legen Sie RustDesk im Programme-Ordner ab und installieren Sie das passende Python mit Tk von python.org. Die Vorschau wurde auf dem Mac noch nicht getestet. macOS kann die unsignierte, nicht notarisierte App blockieren.
+
+Unsignierte Downloads. Prüfen Sie vor dem Öffnen den SHA-256-Wert. [SHA-256](https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/SHA256SUMS.txt)
 
 ## Sitzung auswählen
+
+Wenn Linux oder macOS den Fenstertitel ausblendet, geben Sie die numerische RustDesk-ID ein.
 
 Verbinden Sie sich in RustDesk mit dem Zielgerät und wählen Sie es im Sitzungsmenü von QuickDrop aus. QuickDrop liest die numerische ID aus den Fenster- und Tabtiteln von RustDesk. Das Format `ID@Rechnername` wird unterstützt, Aliasnamen werden nicht erkannt. Unter **Sprache** können Sie die Anzeigesprache ändern. Ziehen Sie am weißen Rand, um das Fenster zu verschieben.
 
@@ -18,7 +28,7 @@ Fügen Sie den Pfad auf dem entfernten Gerät ein, etwa `/home/demo/exports/cove
 
 ## Dateien senden
 
-Ziehen Sie Dateien oder Ordner aus dem Explorer in QuickDrop oder fügen Sie einen vollständigen lokalen Pfad ein. Beim ersten Klick auf **Senden** erscheint ein Eingabefeld. Geben Sie den vollständigen Pfad eines vorhandenen Ordners auf dem Zielgerät ein, etwa `/home/demo/inbox`, und klicken Sie erneut auf **Senden**. QuickDrop merkt sich das Ziel pro Gerät bis zum Beenden der App. Ein Rechtsklick auf **Senden** ändert das Ziel.
+Unter Windows können Sie Dateien und Ordner aus dem Explorer ziehen. Unter Linux und macOS öffnet ein Rechtsklick im Pfadfeld die Datei- oder Ordnerauswahl. Beim ersten Klick auf **Senden** erscheint ein Eingabefeld. Geben Sie den vollständigen Pfad eines vorhandenen Ordners auf dem Zielgerät ein, etwa `/home/demo/inbox`, und klicken Sie erneut auf **Senden**. QuickDrop merkt sich das Ziel pro Gerät bis zum Beenden der App. Ein Rechtsklick auf **Senden** ändert das Ziel.
 
 ## Mehrere Elemente und Abbruch
 
@@ -28,4 +38,4 @@ Ziehen Sie Dateien oder Ordner aus dem Explorer in QuickDrop oder fügen Sie ein
 
 ## Kompatibilität
 
-QuickDrop nutzt die `librustdesk.dll` Ihrer separat installierten RustDesk-Version. Die [interne Flutter-Schnittstelle](https://github.com/rustdesk/rustdesk/blob/1.5.5/src/flutter_ffi.rs) kann sich von Build zu Build ändern. QuickDrop lädt die DLL nur bei übereinstimmender SHA-256-Prüfsumme.
+Unabhängiges Projekt ohne Verbindung zu RustDesk. Sie benötigen eine passende offizielle Desktop-Version von RustDesk 1.5.5. QuickDrop prüft die installierte Bibliothek vor dem Verbindungsaufbau. [RustDesk 1.5.5](https://github.com/rustdesk/rustdesk/releases/tag/1.5.5) · [SHA-256](compatibility.md)

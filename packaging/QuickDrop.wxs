@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="QuickDrop for RustDesk" Manufacturer="QuickDrop contributors"
+           Language="1033" Version="2.1.0" UpgradeCode="{67C53440-6246-4937-B01C-A55654598A74}">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited"/>
+    <MajorUpgrade DowngradeErrorMessage="A newer version of QuickDrop is installed."/>
+    <MediaTemplate EmbedCab="yes"/>
+    <Icon Id="QuickDropIcon.exe" SourceFile="$(var.InputFile)"/>
+    <Property Id="ARPPRODUCTICON" Value="QuickDropIcon.exe"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/request10hour/rustdesk-quickdrop"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+          <Directory Id="APPDIR" Name="QuickDrop for RustDesk">
+            <Component Id="QuickDropApplication" Guid="{34D7668E-A3C0-47CB-9BBD-DF17DF3001A6}">
+              <File Id="AppExe" Name="QuickDrop.exe" Source="$(var.InputFile)"/>
+              <Shortcut Id="StartShortcut" Name="QuickDrop for RustDesk" Directory="ProgramMenuFolder"
+                        Target="[#AppExe]" WorkingDirectory="APPDIR" Icon="QuickDropIcon.exe"/>
+              <RegistryValue Root="HKCU" Key="Software\QuickDrop\Setup" Name="Installed" Value="1"
+                             Type="integer" KeyPath="yes"/>
+              <RemoveFolder Id="RemoveAppDir" Directory="APPDIR" On="uninstall"/>
+            </Component>
+          </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder"/>
+    </Directory>
+    <Feature Id="Main" Title="QuickDrop" Level="1">
+      <ComponentRef Id="QuickDropApplication"/>
+    </Feature>
+  </Product>
+</Wix>

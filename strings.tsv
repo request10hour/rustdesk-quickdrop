@@ -65,7 +65,15 @@ Windows 예약 이름은 사용할 수 없습니다.	This name is reserved by Wi
 전송 실패 · {0}	Transfer failed · {0}	転送失敗 · {0}	传输失败 · {0}	傳輸失敗 · {0}	Transferencia fallida · {0}	Échec du transfert · {0}	Übertragung fehlgeschlagen · {0}	Falha na transferência · {0}
 연결이 끊어졌습니다.	Connection lost.	接続が切れました。	连接已断开。	連線已中斷。	Se perdió la conexión.	Connexion interrompue.	Verbindung unterbrochen.	Conexão perdida.
 연결 시간이 초과되었습니다.	Connection timed out.	接続がタイムアウトしました。	连接超时。	連線逾時。	Se agotó el tiempo de conexión.	Délai de connexion dépassé.	Zeitüberschreitung beim Verbindungsaufbau.	O tempo de conexão se esgotou.
-RustDesk 1.5.5 x64가 필요합니다.	RustDesk 1.5.5 x64 is required.	RustDesk 1.5.5 x64 が必要です。	需要 RustDesk 1.5.5 x64。	需要 RustDesk 1.5.5 x64。	Se necesita RustDesk 1.5.5 x64.	RustDesk 1.5.5 x64 est requis.	RustDesk 1.5.5 x64 ist erforderlich.	É necessário o RustDesk 1.5.5 x64.
+RustDesk 1.5.5 {0} 필요	Requires RustDesk 1.5.5 {0}	RustDesk 1.5.5 {0} が必要です	需要 RustDesk 1.5.5 {0}	需要 RustDesk 1.5.5 {0}	Requiere RustDesk 1.5.5 {0}	RustDesk 1.5.5 {0} requis	RustDesk 1.5.5 {0} erforderlich	Requer RustDesk 1.5.5 {0}
+기기 ID 입력	Enter device ID	端末 ID を入力	输入设备 ID	輸入裝置 ID	Introducir ID del dispositivo	Saisir l’ID de l’appareil	Geräte-ID eingeben	Inserir ID do dispositivo
+RustDesk 숫자 ID	Numeric RustDesk ID	RustDesk 数字 ID	RustDesk 数字 ID	RustDesk 數字 ID	ID numérico de RustDesk	ID numérique RustDesk	Numerische RustDesk-ID	ID numérico do RustDesk
+파일 선택	Choose files	ファイルを選択	选择文件	選取檔案	Elegir archivos	Choisir des fichiers	Dateien wählen	Escolher arquivos
+원격 폴더 변경	Change remote folder	リモートフォルダーを変更	更改远程文件夹	更改遠端資料夾	Cambiar carpeta remota	Changer de dossier distant	Remote-Ordner ändern	Alterar pasta remota
+선택	Select	選択	选择	選取	Seleccionar	Sélectionner	Auswählen	Selecionar
+붙여넣기	Paste	貼り付け	粘贴	貼上	Pegar	Coller	Einfügen	Colar
+모두 선택	Select all	すべて選択	全选	全選	Seleccionar todo	Tout sélectionner	Alles auswählen	Selecionar tudo
+복사	Copy	コピー	复制	複製	Copiar	Copier	Kopieren	Copiar
 파일 전송 권한이 없습니다.	File transfer is not permitted.	ファイル転送の権限がありません。	没有文件传输权限。	沒有檔案傳輸權限。	No tienes permiso para transferir archivos.	Transfert de fichiers non autorisé.	Dateiübertragung nicht erlaubt.	Sem permissão para transferir arquivos.
 원격 승인을 기다리는 중…	Waiting for remote approval…	接続先の承認を待っています…	正在等待对方批准…	正在等候對方核准…	Esperando aprobación remota…	En attente d’autorisation à distance…	Warten auf Freigabe der Gegenseite…	Aguardando aprovação remota…
 비밀번호	Password	パスワード	密码	密碼	Contraseña	Mot de passe	Passwort	Senha

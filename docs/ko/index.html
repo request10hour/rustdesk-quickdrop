@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QuickDrop · 경로로 주고받는 RustDesk 파일 전송기 | Windows, Linux, macOS</title>
+  <meta name="description" content="QuickDrop은 작은 RustDesk 파일 전송기입니다. 긴 파일명을 목록에서 찾을 필요 없이 파일 여러 개와 폴더를 통째로 주고받으세요.">
+  <meta name="theme-color" content="#0068ea">
+  <link rel="canonical" href="https://request10hour.github.io/rustdesk-quickdrop/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://request10hour.github.io/rustdesk-quickdrop/">
+  <link rel="alternate" hreflang="en" href="https://request10hour.github.io/rustdesk-quickdrop/">
+  <link rel="alternate" hreflang="ko" href="https://request10hour.github.io/rustdesk-quickdrop/ko/">
+  <link rel="alternate" hreflang="ja" href="https://request10hour.github.io/rustdesk-quickdrop/ja/">
+  <link rel="alternate" hreflang="zh-CN" href="https://request10hour.github.io/rustdesk-quickdrop/zh-cn/">
+  <link rel="alternate" hreflang="zh-TW" href="https://request10hour.github.io/rustdesk-quickdrop/zh-tw/">
+  <link rel="alternate" hreflang="es" href="https://request10hour.github.io/rustdesk-quickdrop/es/">
+  <link rel="alternate" hreflang="fr" href="https://request10hour.github.io/rustdesk-quickdrop/fr/">
+  <link rel="alternate" hreflang="de" href="https://request10hour.github.io/rustdesk-quickdrop/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://request10hour.github.io/rustdesk-quickdrop/pt-br/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/icon-32.png">
+  <link rel="apple-touch-icon" href="../img/icon-256.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuickDrop for RustDesk">
+  <meta property="og:url" content="https://request10hour.github.io/rustdesk-quickdrop/ko/">
+  <meta property="og:title" content="QuickDrop · 경로로 주고받는 RustDesk 파일 전송기 | Windows, Linux, macOS">
+  <meta property="og:description" content="QuickDrop은 작은 RustDesk 파일 전송기입니다. 긴 파일명을 목록에서 찾을 필요 없이 파일 여러 개와 폴더를 통째로 주고받으세요.">
+  <meta property="og:image" content="https://request10hour.github.io/rustdesk-quickdrop/img/hero-ko.png">
+  <meta property="og:image:alt" content="QuickDrop for RustDesk">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"QuickDrop for RustDesk","url":"https://request10hour.github.io/rustdesk-quickdrop/ko/","description":"QuickDrop은 작은 RustDesk 파일 전송기입니다. 긴 파일명을 목록에서 찾을 필요 없이 파일 여러 개와 폴더를 통째로 주고받으세요.","softwareVersion":"2.1.0","operatingSystem":["Windows","Linux","macOS"],"applicationCategory":"UtilitiesApplication","softwareRequirements":"RustDesk 1.5.5","inLanguage":["en","ko","ja","zh-CN","zh-TW","es","fr","de","pt-BR"],"image":"https://request10hour.github.io/rustdesk-quickdrop/img/icon-256.png","offers":{"@type":"Offer","price":0,"priceCurrency":"USD","url":"https://request10hour.github.io/rustdesk-quickdrop/ko/#downloads"},"downloadUrl":"https://github.com/request10hour/rustdesk-quickdrop/releases/tag/v2.1.0","featureList":["파일명까지 포함한 원격 경로를 붙여넣고 받기를 누르세요. 처음 한 번 저장 폴더를 고르면 됩니다. 폴더명에 마우스를 올려 전체 경로를 확인하세요.","내 컴퓨터의 경로를 한 줄에 하나씩 붙여넣으세요. 보내기를 누르고 원격에 있는 폴더를 입력하세요. 다음에 바꾸려면 보내기를 우클릭하세요.","숨김 파일과 빈 하위 폴더도 포함됩니다. 같은 이름의 파일이나 폴더가 있으면 다른 저장 위치를 고르세요."]}</script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="v" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="lang" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m3 0c-1 5-4 9-9 12m3-9c.7 3 3.5 6 6 7M12 22l5-13 5 13m-8.5-4h7"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 6Q3 4 5 4h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M8 4h12l-2.5 3v5l3 3H7l3-3V7L8 4m6 11v6"/></symbol>
+  <symbol id="min" viewBox="0 0 24 24"><path d="M4 16h16"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><path d="M8 5H6Q4 5 4 7v12q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-2M8 3h8v5H8zM8 12h8m-8 4h6"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path d="M6 15v-5m0 0a3 3 0 1 0 0-6 3 3 0 1 0 0 6zm0 5a3 3 0 1 0 0 6 3 3 0 1 0 0-6zm0 0c0-3 12-2 12-6m0 0a3 3 0 1 0 0-6 3 3 0 1 0 0 6z"/></symbol>
+</svg>
+<header>
+  <nav class="container">
+    <a href="#top" class="brand"><img src="../img/icon-64.png" width="36" height="36" alt="">QuickDrop <small>for RustDesk</small></a>
+    <div class="nav-group">
+      <details>
+        <summary class="inline" aria-label="언어 · 한국어"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#lang"/></svg> 한국어 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#v"/></svg></summary>
+        <div class="lang-list">
+          <a lang="en" hreflang="en" href="../index.html">English</a>
+          <a lang="ko" hreflang="ko" href="../ko/index.html" aria-current="page">한국어</a>
+          <a lang="ja" hreflang="ja" href="../ja/index.html">日本語</a>
+          <a lang="zh-CN" hreflang="zh-CN" href="../zh-cn/index.html">简体中文</a>
+          <a lang="zh-TW" hreflang="zh-TW" href="../zh-tw/index.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="../es/index.html">Español</a>
+          <a lang="fr" hreflang="fr" href="../fr/index.html">Français</a>
+          <a lang="de" hreflang="de" href="../de/index.html">Deutsch</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="../pt-br/index.html">Português (Brasil)</a>
+        </div>
+      </details>
+      <a class="inline github" href="https://github.com/request10hour/rustdesk-quickdrop" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#git"/></svg><span>GitHub</span></a>
+    </div>
+  </nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span>v2.1.0</span>RustDesk 1.5.5</div>
+      <h1>경로를 붙여넣고,<span>바로 받으세요.</span></h1>
+      <p class="lead">QuickDrop은 작은 RustDesk 파일 전송기입니다. 긴 파일명을 목록에서 찾을 필요 없이 파일 여러 개와 폴더를 통째로 주고받으세요.</p>
+      <div class="actions">
+        <a class="primary" href="#downloads"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>다운로드</a>
+        <a href="https://github.com/request10hour/rustdesk-quickdrop/blob/main/docs/ko.md">사용 안내 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#next"/></svg></a>
+      </div>
+    </div>
+    <div class="preview" role="img" aria-label="QuickDrop · 보내기 / 받기">
+      <div class="mock" aria-hidden="true">
+        <div class="mock-head"><img src="../img/icon-64.png" alt=""><span>123 456 789@studio <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#v"/></svg></span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pin"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#min"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></div>
+        <div class="mock-path">/home/demo/exports/cover.png <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#clip"/></svg></div>
+        <div class="mock-buttons"><span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#folder"/></svg>Desktop</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg>보내기</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>받기</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="downloads" aria-labelledby="get">
+    <div class="title-group"><h2 id="get">다운로드</h2><a class="inline" href="https://github.com/request10hour/rustdesk-quickdrop/releases/tag/v2.1.0">릴리스 노트<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#next"/></svg></a></div>
+    <p class="note">QuickDrop을 실행할 컴퓨터 기준으로 고르세요. 원격 컴퓨터에는 RustDesk만 있으면 됩니다.</p>
+    <table aria-labelledby="get">
+      <thead><tr><th scope="col">운영체제</th><th scope="col">x64</th><th scope="col">ARM64</th><th scope="col">RISC-V 64</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Windows</th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>EXE</a><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-windows-x64.msi"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>MSI</a></td><td data-cpu="ARM64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-arm64.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>EXE</a><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-windows-arm64.msi"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>MSI</a></td><td data-cpu="RISC-V 64" class="empty">—</td></tr>
+        <tr><th scope="row">Ubuntu / Debian</th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-amd64.deb"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>DEB</a></td><td data-cpu="ARM64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-arm64.deb"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>DEB</a></td><td data-cpu="RISC-V 64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-riscv64.deb"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>DEB</a></td></tr>
+        <tr><th scope="row">Fedora / RPM</th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-x86_64.rpm"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>RPM</a></td><td data-cpu="ARM64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-aarch64.rpm"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>RPM</a></td><td data-cpu="RISC-V 64" class="empty">—</td></tr>
+        <tr><th scope="row">Arch Linux</th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-x86_64.pkg.tar.zst"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>pkg.tar.zst</a></td><td data-cpu="ARM64" class="empty">—</td><td data-cpu="RISC-V 64" class="empty">—</td></tr>
+        <tr><th scope="row">Linux <small>· 압축판</small></th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux.tar.gz"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>tar.gz</a></td><td data-cpu="ARM64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux.tar.gz"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>tar.gz</a></td><td data-cpu="RISC-V 64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux.tar.gz"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>tar.gz</a></td></tr>
+        <tr><th scope="row">macOS <small>· 실험판</small></th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-macos.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>Intel ZIP</a></td><td data-cpu="ARM64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-macos.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>Apple Silicon ZIP</a></td><td data-cpu="RISC-V 64" class="empty">—</td></tr>
+      </tbody>
+    </table>
+    <p class="technical">서명되지 않은 파일입니다. 실행 전 SHA-256을 확인하세요. <a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a><a href="https://github.com/request10hour/rustdesk-quickdrop/blob/main/docs/compatibility.md">호환성과 테스트 결과</a></p>
+  </section>
+  <section class="setup">
+    <div><h2>시작하기 전에</h2><p>내 컴퓨터에 공식 <a href="https://github.com/rustdesk/rustdesk/releases/tag/1.5.5">RustDesk 1.5.5</a> 설치판이 필요합니다. 연결하기 전에 호환되는 코어인지 확인합니다.</p></div>
+    <div>
+      <details><summary>Windows<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#v"/></svg></summary><p>설치 없이 EXE를 실행하거나 내 계정에 MSI로 설치하세요. RustDesk와 같은 CPU용을 고르세요. x64에는 .NET Framework 4.8, ARM64에는 4.8.1이 필요합니다.</p></details>
+      <details><summary>Linux<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#v"/></svg></summary><p>배포판에 맞는 패키지를 설치한 뒤 <code>quickdrop</code>을 실행하세요. 압축판은 풀고 <code>./QuickDrop/quickdrop</code>을 실행합니다. Python 3.9 이상과 Tk 8.6 이상이 필요합니다. <code>quickdrop --doctor</code>로 호환성을 확인할 수 있습니다.</p></details>
+      <details><summary>macOS · 실험판<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#v"/></svg></summary><p>Intel과 Apple Silicon 공용 ZIP입니다. 응용 프로그램에 RustDesk를 설치하고 <a href="https://www.python.org/downloads/macos/">python.org</a>에서 CPU에 맞는 Tk 포함 Python을 준비하세요. Mac 실행은 검증하지 못했고 서명과 공증이 없어 macOS가 차단할 수 있습니다.</p></details>
+    </div>
+  </section>
+  <section class="guide">
+    <div><h2>파일을 주고받는 방법</h2><p>파일 전송 전용 연결을 따로 엽니다. RustDesk가 비밀번호나 인증 코드, 상대방 승인을 요청할 수 있습니다. 매크로를 사용하거나 RustDesk 파일 창을 열지 않습니다.</p></div>
+    <ol>
+      <li><h3>세션 선택</h3><p>QuickDrop에서 RustDesk 세션을 고르세요. Linux나 macOS에서 세션 이름이 안 보이면 숫자 ID를 입력할 수 있습니다.</p></li>
+      <li><h3>받기</h3><p>파일명까지 포함한 원격 경로를 붙여넣고 받기를 누르세요. 처음 한 번 저장 폴더를 고르면 됩니다. 폴더명에 마우스를 올려 전체 경로를 확인하세요.</p><code>/home/demo/exports/cover.png</code></li>
+      <li><h3>보내기</h3><p>내 컴퓨터의 경로를 한 줄에 하나씩 붙여넣으세요. 보내기를 누르고 원격에 있는 폴더를 입력하세요. 다음에 바꾸려면 보내기를 우클릭하세요.</p></li>
+      <li><h3>여러 파일과 폴더</h3><p>숨김 파일과 빈 하위 폴더도 포함됩니다. 같은 이름의 파일이나 폴더가 있으면 다른 저장 위치를 고르세요.</p></li>
+    </ol>
+  </section>
+</main>
+<footer class="container foot">
+  <p><strong>QuickDrop</strong> RustDesk와 독립적으로 개발한 비공식 앱입니다.</p>
+  <a class="inline" href="https://github.com/request10hour/rustdesk-quickdrop/issues/new">문제 신고<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#next"/></svg></a>
+</footer>
+</body>
+</html>

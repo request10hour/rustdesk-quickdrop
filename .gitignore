@@ -8,3 +8,9 @@ bin/
 obj/
 Thumbs.db
 Desktop.ini
+__pycache__/
+*.py[cod]
+*.wixobj
+*.wixpdb
+*.msi
+dist/

@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=QuickDrop for RustDesk
+GenericName=File Transfer
+Comment=Send or receive files and folders by pasting their full paths
+Comment[ko]=전체 경로를 붙여넣고 파일과 폴더 주고받기
+Comment[ja]=フルパスを貼り付けてファイルやフォルダーを送受信
+Comment[zh_CN]=粘贴完整路径来收发文件和文件夹
+Comment[zh_TW]=貼上完整路徑來收發檔案和資料夾
+Comment[es]=Pega rutas completas para enviar o recibir archivos y carpetas
+Comment[fr]=Collez les chemins complets pour envoyer ou recevoir des fichiers et des dossiers
+Comment[de]=Dateien und Ordner über ihren vollständigen Pfad senden oder empfangen
+Comment[pt_BR]=Cole caminhos completos para enviar ou receber arquivos e pastas
+Exec=/usr/bin/quickdrop
+Icon=rustdesk-quickdrop
+Terminal=false
+StartupWMClass=Quickdrop
+Categories=Network;FileTransfer;
+Keywords=RustDesk;Transfer;Upload;Download;Files;
+Keywords[ko]=RustDesk;전송;업로드;다운로드;파일;원격;

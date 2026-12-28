@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QuickDrop para RustDesk · Transfira arquivos pelo caminho no Windows, Linux e macOS</title>
+  <meta name="description" content="O QuickDrop é um aplicativo compacto de transferência para RustDesk. Envie e receba vários arquivos e pastas inteiras sem procurar na lista remota.">
+  <meta name="theme-color" content="#0068ea">
+  <link rel="canonical" href="https://request10hour.github.io/rustdesk-quickdrop/pt-br/">
+  <link rel="alternate" hreflang="x-default" href="https://request10hour.github.io/rustdesk-quickdrop/">
+  <link rel="alternate" hreflang="en" href="https://request10hour.github.io/rustdesk-quickdrop/">
+  <link rel="alternate" hreflang="ko" href="https://request10hour.github.io/rustdesk-quickdrop/ko/">
+  <link rel="alternate" hreflang="ja" href="https://request10hour.github.io/rustdesk-quickdrop/ja/">
+  <link rel="alternate" hreflang="zh-CN" href="https://request10hour.github.io/rustdesk-quickdrop/zh-cn/">
+  <link rel="alternate" hreflang="zh-TW" href="https://request10hour.github.io/rustdesk-quickdrop/zh-tw/">
+  <link rel="alternate" hreflang="es" href="https://request10hour.github.io/rustdesk-quickdrop/es/">
+  <link rel="alternate" hreflang="fr" href="https://request10hour.github.io/rustdesk-quickdrop/fr/">
+  <link rel="alternate" hreflang="de" href="https://request10hour.github.io/rustdesk-quickdrop/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://request10hour.github.io/rustdesk-quickdrop/pt-br/">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/icon-32.png">
+  <link rel="apple-touch-icon" href="../img/icon-256.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QuickDrop for RustDesk">
+  <meta property="og:url" content="https://request10hour.github.io/rustdesk-quickdrop/pt-br/">
+  <meta property="og:title" content="QuickDrop para RustDesk · Transfira arquivos pelo caminho no Windows, Linux e macOS">
+  <meta property="og:description" content="O QuickDrop é um aplicativo compacto de transferência para RustDesk. Envie e receba vários arquivos e pastas inteiras sem procurar na lista remota.">
+  <meta property="og:image" content="https://request10hour.github.io/rustdesk-quickdrop/img/hero.png">
+  <meta property="og:image:alt" content="QuickDrop for RustDesk">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"QuickDrop for RustDesk","url":"https://request10hour.github.io/rustdesk-quickdrop/pt-br/","description":"O QuickDrop é um aplicativo compacto de transferência para RustDesk. Envie e receba vários arquivos e pastas inteiras sem procurar na lista remota.","softwareVersion":"2.1.0","operatingSystem":["Windows","Linux","macOS"],"applicationCategory":"UtilitiesApplication","softwareRequirements":"RustDesk 1.5.5","inLanguage":["en","ko","ja","zh-CN","zh-TW","es","fr","de","pt-BR"],"image":"https://request10hour.github.io/rustdesk-quickdrop/img/icon-256.png","offers":{"@type":"Offer","price":0,"priceCurrency":"USD","url":"https://request10hour.github.io/rustdesk-quickdrop/pt-br/#downloads"},"downloadUrl":"https://github.com/request10hour/rustdesk-quickdrop/releases/tag/v2.1.0","featureList":["Cole o caminho remoto completo com o nome do arquivo e clique em Receber. Escolha uma pasta na primeira vez. Passe o mouse sobre o nome para ver o caminho completo.","Cole os caminhos locais, um por linha. Clique em Enviar e indique uma pasta remota existente. Para alterá-la, clique com o botão direito em Enviar.","Arquivos ocultos e subpastas vazias também são transferidos. Se já existir um item com o mesmo nome, escolha outro destino."]}</script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="v" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="lang" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m3 0c-1 5-4 9-9 12m3-9c.7 3 3.5 6 6 7M12 22l5-13 5 13m-8.5-4h7"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 6Q3 4 5 4h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M8 4h12l-2.5 3v5l3 3H7l3-3V7L8 4m6 11v6"/></symbol>
+  <symbol id="min" viewBox="0 0 24 24"><path d="M4 16h16"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><path d="M8 5H6Q4 5 4 7v12q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-2M8 3h8v5H8zM8 12h8m-8 4h6"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path d="M6 15v-5m0 0a3 3 0 1 0 0-6 3 3 0 1 0 0 6zm0 5a3 3 0 1 0 0 6 3 3 0 1 0 0-6zm0 0c0-3 12-2 12-6m0 0a3 3 0 1 0 0-6 3 3 0 1 0 0 6z"/></symbol>
+</svg>
+<header>
+  <nav class="container">
+    <a href="#top" class="brand"><img src="../img/icon-64.png" width="36" height="36" alt="">QuickDrop <small>for RustDesk</small></a>
+    <div class="nav-group">
+      <details>
+        <summary class="inline" aria-label="Idioma · Português (Brasil)"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#lang"/></svg> Português (Brasil) <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#v"/></svg></summary>
+        <div class="lang-list">
+          <a lang="en" hreflang="en" href="../index.html">English</a>
+          <a lang="ko" hreflang="ko" href="../ko/index.html">한국어</a>
+          <a lang="ja" hreflang="ja" href="../ja/index.html">日本語</a>
+          <a lang="zh-CN" hreflang="zh-CN" href="../zh-cn/index.html">简体中文</a>
+          <a lang="zh-TW" hreflang="zh-TW" href="../zh-tw/index.html">繁體中文</a>
+          <a lang="es" hreflang="es" href="../es/index.html">Español</a>
+          <a lang="fr" hreflang="fr" href="../fr/index.html">Français</a>
+          <a lang="de" hreflang="de" href="../de/index.html">Deutsch</a>
+          <a lang="pt-BR" hreflang="pt-BR" href="../pt-br/index.html" aria-current="page">Português (Brasil)</a>
+        </div>
+      </details>
+      <a class="inline github" href="https://github.com/request10hour/rustdesk-quickdrop" aria-label="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#git"/></svg><span>GitHub</span></a>
+    </div>
+  </nav>
+</header>
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span>v2.1.0</span>RustDesk 1.5.5</div>
+      <h1>Cole o caminho.<span>Receba o arquivo.</span></h1>
+      <p class="lead">O QuickDrop é um aplicativo compacto de transferência para RustDesk. Envie e receba vários arquivos e pastas inteiras sem procurar na lista remota.</p>
+      <div class="actions">
+        <a class="primary" href="#downloads"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>Downloads</a>
+        <a href="https://github.com/request10hour/rustdesk-quickdrop/blob/main/docs/pt-BR.md">Guia de uso <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#next"/></svg></a>
+      </div>
+    </div>
+    <div class="preview" role="img" aria-label="QuickDrop · Enviar / Receber">
+      <div class="mock" aria-hidden="true">
+        <div class="mock-head"><img src="../img/icon-64.png" alt=""><span>123 456 789@studio <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#v"/></svg></span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#pin"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#min"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></div>
+        <div class="mock-path">/home/demo/exports/cover.png <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#clip"/></svg></div>
+        <div class="mock-buttons"><span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#folder"/></svg>Desktop</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#up"/></svg>Enviar</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>Receber</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="downloads" aria-labelledby="get">
+    <div class="title-group"><h2 id="get">Downloads</h2><a class="inline" href="https://github.com/request10hour/rustdesk-quickdrop/releases/tag/v2.1.0">Notas da versão<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#next"/></svg></a></div>
+    <p class="note">Escolha o computador que vai executar o QuickDrop. O computador remoto só precisa do RustDesk.</p>
+    <table aria-labelledby="get">
+      <thead><tr><th scope="col">Sistema</th><th scope="col">x64</th><th scope="col">ARM64</th><th scope="col">RISC-V 64</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Windows</th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>EXE</a><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-windows-x64.msi"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>MSI</a></td><td data-cpu="ARM64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-arm64.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>EXE</a><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-windows-arm64.msi"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>MSI</a></td><td data-cpu="RISC-V 64" class="empty">—</td></tr>
+        <tr><th scope="row">Ubuntu / Debian</th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-amd64.deb"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>DEB</a></td><td data-cpu="ARM64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-arm64.deb"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>DEB</a></td><td data-cpu="RISC-V 64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-riscv64.deb"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>DEB</a></td></tr>
+        <tr><th scope="row">Fedora / RPM</th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-x86_64.rpm"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>RPM</a></td><td data-cpu="ARM64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-aarch64.rpm"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>RPM</a></td><td data-cpu="RISC-V 64" class="empty">—</td></tr>
+        <tr><th scope="row">Arch Linux</th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux-x86_64.pkg.tar.zst"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>pkg.tar.zst</a></td><td data-cpu="ARM64" class="empty">—</td><td data-cpu="RISC-V 64" class="empty">—</td></tr>
+        <tr><th scope="row">Linux <small>· portátil</small></th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux.tar.gz"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>tar.gz</a></td><td data-cpu="ARM64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux.tar.gz"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>tar.gz</a></td><td data-cpu="RISC-V 64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-linux.tar.gz"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>tar.gz</a></td></tr>
+        <tr><th scope="row">macOS <small>· prévia</small></th><td data-cpu="x64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-macos.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>Intel ZIP</a></td><td data-cpu="ARM64"><a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/QuickDrop-macos.zip"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#down"/></svg>Apple Silicon ZIP</a></td><td data-cpu="RISC-V 64" class="empty">—</td></tr>
+      </tbody>
+    </table>
+    <p class="technical">Downloads sem assinatura. Confira o SHA-256 antes de abrir. <a href="https://github.com/request10hour/rustdesk-quickdrop/releases/download/v2.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a><a href="https://github.com/request10hour/rustdesk-quickdrop/blob/main/docs/compatibility.md">Compatibilidade e testes</a></p>
+  </section>
+  <section class="setup">
+    <div><h2>Antes de começar</h2><p>É necessária uma versão oficial compatível do <a href="https://github.com/rustdesk/rustdesk/releases/tag/1.5.5">RustDesk 1.5.5</a> para desktop. O QuickDrop verifica a biblioteca instalada antes de se conectar.</p></div>
+    <div>
+      <details><summary>Windows<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#v"/></svg></summary><p>Abra o EXE portátil ou instale o MSI para a sua conta. Escolha a mesma arquitetura do RustDesk. É necessário o .NET Framework 4.8 no x64 ou 4.8.1 no ARM64.</p></details>
+      <details><summary>Linux<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#v"/></svg></summary><p>Instale o pacote da sua distribuição e execute <code>quickdrop</code>. Para a versão compactada, extraia os arquivos e execute <code>./QuickDrop/quickdrop</code>. Requer Python 3.9 ou posterior e Tk 8.6 ou posterior. Verifique a compatibilidade com <code>quickdrop --doctor</code>.</p></details>
+      <details><summary>macOS · prévia<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#v"/></svg></summary><p>Um único ZIP para Intel e Apple Silicon. Instale o RustDesk em Aplicativos e a versão do Python com Tk para a sua arquitetura em <a href="https://www.python.org/downloads/macos/">python.org</a>. Esta prévia sem assinatura ou autenticação ainda não foi testada em um Mac. O macOS pode bloqueá-la.</p></details>
+    </div>
+  </section>
+  <section class="guide">
+    <div><h2>Como transferir arquivos</h2><p>O QuickDrop abre uma conexão autorizada separada. O RustDesk pode pedir senha, código ou aprovação remota. Não usa macros nem abre a janela de transferência do RustDesk.</p></div>
+    <ol>
+      <li><h3>Escolha uma sessão</h3><p>Escolha a sessão no QuickDrop. Se o Linux ou o macOS ocultar o título da janela, digite o ID numérico do RustDesk.</p></li>
+      <li><h3>Receber</h3><p>Cole o caminho remoto completo com o nome do arquivo e clique em Receber. Escolha uma pasta na primeira vez. Passe o mouse sobre o nome para ver o caminho completo.</p><code>/home/demo/exports/cover.png</code></li>
+      <li><h3>Enviar</h3><p>Cole os caminhos locais, um por linha. Clique em Enviar e indique uma pasta remota existente. Para alterá-la, clique com o botão direito em Enviar.</p></li>
+      <li><h3>Vários arquivos e pastas</h3><p>Arquivos ocultos e subpastas vazias também são transferidos. Se já existir um item com o mesmo nome, escolha outro destino.</p></li>
+    </ol>
+  </section>
+</main>
+<footer class="container foot">
+  <p><strong>QuickDrop</strong> Projeto independente sem vínculo com o RustDesk.</p>
+  <a class="inline" href="https://github.com/request10hour/rustdesk-quickdrop/issues/new">Relatar um problema<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#next"/></svg></a>
+</footer>
+</body>
+</html>

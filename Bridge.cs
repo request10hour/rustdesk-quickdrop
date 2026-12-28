@@ -6,11 +6,17 @@ using System.Security.Cryptography;
 using System.Text;
 
 namespace QuickDrop {
-// RustDesk 1.5.5 (Windows x64), flutter_rust_bridge 1.80.1. These private
-// exports are NOT ABI-stable. Only load the tested DLL in a one-batch worker.
+// RustDesk 1.5.5 (Windows x64 / ARM64), flutter_rust_bridge 1.80.1.
+// Only load a matching published core in a one-batch worker.
 internal sealed class Bridge : IChannel {
     const string Core="librustdesk.dll";
+#if ARM64
+    const string Digest="6B6C169F95ED76F705D307767A2E9EA64146768C6D99D18C62ED45FD04DC70F9";
+    const string Arch="ARM64";
+#else
     const string Digest="0CD52912D9A428044627A2F74CFB8FE7E7D0BA05D48F1296428442F2F4DCF05E";
+    const string Arch="x64";
+#endif
     const long Stream=10, Command=11, Exit=12;
     [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
     static extern IntPtr LoadLibraryEx(string name,IntPtr file,uint flags);
@@ -83,7 +89,7 @@ internal sealed class Bridge : IChannel {
             return 1;
         }catch(Exception){queue.Add(Tuple.Create(port,new object[]{1}));return 0;}
     }
-    static Exception Unsupported(){return new InvalidOperationException(Lang.T("RustDesk 1.5.5 x64가 필요합니다."));}
+    static Exception Unsupported(){return new InvalidOperationException(Lang.F("RustDesk 1.5.5 {0} 필요",Arch));}
     object InitResult(long port){
         Tuple<long,object[]> x;
         if(!queue.TryTake(out x,10000)||x.Item1!=port||Convert.ToInt32(x.Item2[0])!=0)throw Unsupported();
